@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emotion Detection App</title>
+</head>
+
+<body style="text-align:center; margin-top:100px; font-family: 'Times New Roman';">
+
+<h1 style="font-weight:bold;">Emotion Detection App</h1>
+
+<br>
+
+<input 
+    type="text" 
+    id="textInput" 
+    placeholder="Enter your text"
+    style="width:300px; padding:10px; font-size:16px;"
+>
+
+<br><br>
+
+<button 
+    onclick="predict()" 
+    style="background-color:#C09E2E; color:white; padding:10px 20px; border:none; font-size:16px; cursor:pointer;"
+>
+    Analyze Emotion
+</button>
+
+<br><br>
+
+<h3 id="result"></h3>
+
+<script>
+function predict() {
+    let text = document.getElementById("textInput").value;
+
+    if (!text) {
+        alert("Please enter text");
+        return;
+    }
+
+    fetch("/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerHTML =
+            "Emotion: " + data.emotion;
+    })
+    .catch(err => {
+        document.getElementById("result").innerHTML =
+            "Error occurred";
+    });
+}
+</script>
+
+</body>
+</html>
